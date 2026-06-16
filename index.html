@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지리산 푸르름 산악회 몽블랑 원정 D-DAY</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Malgun Gothic',sans-serif;
+background:linear-gradient(180deg,#081b4b,#10367c,#1d4fa8);
+color:white;
+text-align:center;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.container{
+width:95%;
+max-width:1200px;
+}
+
+h1{
+font-size:3rem;
+margin-bottom:10px;
+}
+
+h2{
+font-size:1.8rem;
+color:#ffd966;
+margin-bottom:30px;
+}
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.box{
+width:180px;
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(8px);
+box-shadow:0 0 25px rgba(255,255,255,0.2);
+}
+
+.number{
+font-size:4rem;
+font-weight:bold;
+}
+
+.label{
+font-size:1.3rem;
+margin-top:10px;
+}
+
+.footer{
+margin-top:40px;
+font-size:1.2rem;
+}
+
+.mountain{
+position:absolute;
+bottom:0;
+width:100%;
+height:220px;
+background:
+linear-gradient(135deg,transparent 50%,#08122f 50%) left bottom/33% 100% no-repeat,
+linear-gradient(225deg,transparent 50%,#102450 50%) center bottom/40% 100% no-repeat,
+linear-gradient(135deg,transparent 50%,#061024 50%) right bottom/33% 100% no-repeat;
+}
+
+@media(max-width:768px){
+h1{font-size:2rem;}
+.number{font-size:3rem;}
+.box{width:140px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏔 지리산 푸르름 산악회</h1>
+
+<h2>몽블랑 원정 (Mont Blanc 4,805m)</h2>
+
+<div class="countdown" id="countdown"></div>
+
+<div class="footer">
+2026년 6월 21일 18시 20분 출정
+</div>
+
+</div>
+
+<div class="mountain"></div>
+
+<script>
+
+const targetDate = new Date("2026-06-21T18:20:00");
+
+function updateCountdown(){
+
+const now = new Date();
+const diff = targetDate - now;
+
+if(diff <= 0){
+document.getElementById("countdown").innerHTML =
+"<h1>D-DAY</h1>";
+return;
+}
+
+const days = Math.floor(diff/(1000*60*60*24));
+const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+const seconds = Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML = `
+<div class="box">
+<div class="number">${days}</div>
+<div class="label">일</div>
+</div>
+
+<div class="box">
+<div class="number">${hours}</div>
+<div class="label">시간</div>
+</div>
+
+<div class="box">
+<div class="number">${minutes}</div>
+<div class="label">분</div>
+</div>
+
+<div class="box">
+<div class="number">${seconds}</div>
+<div class="label">초</div>
+</div>
+`;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+</script>
+
+</body>
+</html>
